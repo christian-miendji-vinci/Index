@@ -1,3 +1,5 @@
+const { createElement } = require("react");
+
 const titre = document.querySelector('h1') ; // afficher le titre
 console.log(titre.textContent);
 
@@ -36,18 +38,39 @@ recipes.forEach(recipe => {
 
 
 //partie 7
-const nbr = document.createElement('p') ;
+/**const nbr = document.createElement('p') ;  -----> ma part 
 const ajout = document.querySelector('#count') ;
 let i = 0 ;
 recipes.forEach(recipe => {
     i++ ;
     if(recipe.duration <= 20) {
-       nbr.innerHTML = `<p>count = ${i} </p> `;
+       nbr.innerHTML = `<p>count = ${i} </p>`;
     }
 }) ;
 
 ajout.appendChild(nbr) ;
+**/ 
 
+const countEl = document.querySelector('#count');
+let i = 0;
+
+recipes.forEach(recipe => {
+  if (recipe.duration <= 20) {
+    i++;  // ← on incrémente SEULEMENT si la condition est vraie
+  }
+});
+
+if (countEl) {
+  countEl.textContent = `count = ${i}`;
+}
+
+
+
+recipes.forEach((recipe , index) => {
+  if(recipe.duration <= 20) {
+    contenair[index]?.classList.add('quick') ;
+  }
+});
 
 
 
