@@ -1,5 +1,3 @@
-const { createElement } = require("react");
-
 const titre = document.querySelector('h1') ; // afficher le titre
 console.log(titre.textContent);
 
@@ -24,7 +22,7 @@ const recipes = [
      { id: 2, title: 'Risotto', duration: 30 },
     { id: 3, title: 'Soupe Gratinée', duration: 45 } ,
     {id : 4 , title:'Gratin de pommes de Terre' , duration:52},
-    {id : 5, title:'Durum aux saveurs' , duration:19}
+    {id : 5, title:'Durum aux saveurs' , duration: 19}
 ] ;
 
 const carteParRecette = document.querySelector('#recipes') ;
@@ -65,12 +63,41 @@ if (countEl) {
 }
 
 
+const elt = document.querySelector('.recipe-card');
+//const otherElt = document.querySelector('#recipes') ;
 
-recipes.forEach((recipe , index) => {
+recipes.forEach((recipe) => {
   if(recipe.duration <= 20) {
-    contenair[index]?.classList.add('quick') ;
+    elt?.classList.add('quick') ;
   }
 });
+
+
+// On teste une partie du cours par ici : -----> une partie du cours testé !!
+//NB : il faut avoir un seul evenement par partie !! sinon ça ne fonctionne plus.
+
+//partie1 des tests
+const parent = document.querySelector('#parent');
+const child = document.querySelector('#child');
+child.addEventListener('click', (event) => {
+  event.stopPropagation();
+  console.log('Événement sur le bouton');
+});
+parent.addEventListener('click', () => console.log('Événement sur le parent (bubbling)'));
+
+
+//partie2 des tests
+const list = document.querySelector('#recipes-list');
+// Un seul listener sur le parent!
+list.addEventListener('click', (event) => {
+// Vérifier si c'est un bouton qu'on veut
+// event.target <=> le bouton car c'est lui qui déclenche concrètement l'évènement
+if (event.target.classList.contains('recipe-btn')) { // s'il y'a bien une classe "recipe-btn" sur le bouton qui declanche cet evennement
+   const recipeId = event.target.dataset.id;// dataset ? récupère un élément data-
+    console.log('Recette cliquée:', recipeId);
+}
+});
+
 
 
 

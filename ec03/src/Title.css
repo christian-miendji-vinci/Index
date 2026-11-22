@@ -1,0 +1,14 @@
+.favorite-btn {
+  background: white;
+  color: #e65100;
+  border: 2px solid #e65100;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.subtitle {
+  color: #777;
+  font-style: italic;
+}

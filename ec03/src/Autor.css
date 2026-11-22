@@ -1,0 +1,11 @@
+.author {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .author img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
