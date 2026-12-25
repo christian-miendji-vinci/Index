@@ -34,7 +34,7 @@ const ExpenseForm = ({ onAdd } : ExpensiveFormProps) => {
   const handleSubmit = (event : SyntheticEvent) => {
      event.preventDefault() ;
      if(!isValid) return ;
-     onAdd({ ...expensiveForm ,  amount: Number(expensiveForm.amount) , category:"Loisirs" }) ;
+     onAdd({ ...expensiveForm ,  amount: Number(expensiveForm.amount) , category:" " }) ;
      setSubmitted(true) ;
 
      console.log({...expensiveForm});
